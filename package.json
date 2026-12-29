@@ -1,0 +1,54 @@
+{
+  "name": "pwa-agent-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Generic, subscription-agnostic AI agent harness for PWA projects (GitHub Copilot + Claude Code)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:db:lite": "node scripts/db-lite-test.mjs",
+    "test:db": "supabase test db",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:types": "node scripts/db-types.mjs",
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "trace": "node scripts/trace.mjs",
+    "harness:init": "node scripts/harness-init.mjs",
+    "harness:generate": "node scripts/harness.mjs",
+    "harness:check": "node scripts/harness.mjs --check",
+    "check": "run-s harness:check lint test test:db:lite i18n:check",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,mjs,ts,tsx}": [
+      "eslint --fix --max-warnings=0 --no-warn-ignored",
+      "prettier --write"
+    ],
+    "*.{json,md,css,html,yml,yaml}": "prettier --write"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@electric-sql/pglite": "^0.6.3",
+    "@electric-sql/pglite-pgtap": "^0.1.3",
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "npm-run-all2": "^9.1.0",
+    "prettier": "^3.10.2",
+    "supabase": "^3.6.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.8.2"
+  }
+}

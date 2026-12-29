@@ -1,0 +1,18 @@
+{
+  "project": {
+    "name": "My PWA",
+    "summary": "TODO: describe the project in one paragraph – users, problem, key features, hosting budget."
+  },
+  "modules": ["core", "react", "i18n", "supabase", "push"],
+  "i18n": {
+    "locales": ["en"],
+    "default": "en",
+    "reference": "en",
+    "dirs": ["src/locales"]
+  },
+  "supabase": {
+    "errorPrefix": "APP"
+  },
+  "commitScopes": ["auth", "ui", "pwa", "i18n", "db", "ci", "docs", "harness", "deps"],
+  "guard": { "rules": [] }
+}
